@@ -1,0 +1,26 @@
+# Virtual environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+
+# Secrets & environment
+.env
+.env.*
+
+# Large datasets, model weights, outputs & private submission pack
+/data/
+/checkpoints/
+/outputs/
+/deliverables/
+/docs/
+scripts/generate_deliverables.py
+tests/test_deliverables.py
+
+# Binary medical/model artifacts
+*.pt
+*.pth
+*.tif
+*.nii
+*.nii.gz

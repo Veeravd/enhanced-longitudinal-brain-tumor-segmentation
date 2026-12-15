@@ -1,0 +1,79 @@
+seed: 42
+device: "mps"
+
+data:
+  img_size: 256
+  in_channels: 3
+  seq_len: 3
+  num_workers: 0
+  splits_file: "data/splits.json"
+
+segmentation_model:
+  name: "HybridCNNTransformerUNet"
+  in_channels: 3
+  out_channels: 1
+  base_channels: 24
+  transformer_dim: 192
+  transformer_heads: 6
+  transformer_layers: 3
+  mlp_ratio: 4.0
+  dropout: 0.20
+
+baseline_model:
+  name: "BaselineCNNUNet"
+  in_channels: 3
+  out_channels: 1
+  base_channels: 24
+  dropout: 0.20
+
+growth_model:
+  name: "SpatioTemporalGrowthNet"
+  in_channels: 4
+  base_channels: 24
+  convlstm_hidden_dims: [96, 96]
+  num_classes: 3
+  dropout: 0.15
+
+training_seg:
+  epochs: 20
+  warmup_epochs: 2
+  batch_size: 16
+  lr: 0.0003
+  min_lr: 0.000002
+  weight_decay: 0.0005
+  early_stopping_patience: 10
+  tumor_sample_weight: 1.4
+  threshold: 0.5
+  loss_weights:
+    dice: 1.0
+    iou: 0.5
+    bce: 0.7
+    focal: 0.3
+    boundary: 0.2
+
+training_growth:
+  epochs: 12
+  batch_size: 8
+  lr: 0.0006
+  min_lr: 0.000002
+  weight_decay: 0.0001
+  early_stopping_patience: 6
+  threshold: 0.5
+  loss_weights:
+    mask: 1.0
+    growth_rate: 2.0
+    progression: 1.0
+
+paths:
+  checkpoints_dir: "checkpoints"
+  outputs_dir: "outputs"
+  seg_checkpoint: "checkpoints/best_seg_model.pt"
+  baseline_checkpoint: "checkpoints/baseline_unet.pt"
+  growth_checkpoint: "checkpoints/best_growth_model.pt"
+  metrics_summary: "outputs/metrics_summary.json"
+  training_curves: "outputs/training_curves.png"
+  qualitative_predictions: "outputs/qualitative_predictions.png"
+  ablation_comparison: "outputs/ablation_comparison.png"
+  confusion_matrix_and_roc: "outputs/confusion_matrix_and_roc.png"
+  patient_dice_distribution: "outputs/patient_dice_distribution.png"
+  xai_gradcam_examples: "outputs/xai_gradcam_examples.png"
